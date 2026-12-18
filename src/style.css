@@ -1,0 +1,53 @@
+html{scroll-behavior:smooth}
+body{margin:0;background:#f7f4ec}
+*{box-sizing:border-box}
+.varent-mark{width:37px;height:37px;object-fit:contain;mix-blend-mode:multiply;flex:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.ctl-brand:hover .varent-mark{transform:rotate(-5deg) scale(1.06)}
+.veritas-sec{border-top:1px solid var(--ctl-line);border-bottom:1px solid var(--ctl-line);background:var(--ctl-paper)}
+.veritas-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
+.veritas-heading h2{margin-top:17px}
+.veritas-heading em{color:var(--ctl-ink);font-weight:400}
+.veritas-desk{border:1px solid var(--ctl-line);padding:clamp(16px,3vw,42px);position:relative}
+.veritas-rail{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ctl-line);padding-bottom:18px;margin-bottom:30px;font:600 10px/1.6 var(--ctl-sans);color:var(--ctl-ink);letter-spacing:.2em}
+.veritas-form label,.veritas-label,.veritas-facts dt{font:600 11px/1.4 var(--ctl-sans);text-transform:uppercase;letter-spacing:.13em;color:var(--ctl-ink);display:block;margin-bottom:10px}
+.veritas-inputrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.veritas-inputrow input{font-family:ui-monospace,monospace;font-size:14px;width:100%;color:var(--ctl-text);border:1px solid var(--ctl-line);padding:16px 14px;background:transparent;min-width:0}
+.veritas-inputrow input:focus-visible{outline:2px solid var(--ctl-ink);outline-offset:2px}
+.veritas-inputrow button:disabled,.veritas-link:disabled{opacity:.45;cursor:not-allowed}
+.veritas-meta{display:flex;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;align-items:center;margin-top:14px;color:var(--ctl-soft);font:13px/1.5 var(--ctl-sans)}
+.veritas-link{font:600 13px/1.5 var(--ctl-sans);color:var(--ctl-ink);text-decoration:underline;text-underline-offset:4px;border:0;background:none;padding:0;cursor:pointer}
+.veritas-limit{border-top:1px solid var(--ctl-line);font:13px/1.65 var(--ctl-sans);color:var(--ctl-soft);margin-top:28px;padding-top:20px}
+.veritas-progress,.veritas-error{font:14px/1.6 var(--ctl-sans);padding:21px 0;color:var(--ctl-text);display:flex;gap:12px;align-items:center}
+.veritas-spinner{display:inline-block;border:1px solid var(--ctl-line);border-top:2px solid var(--ctl-ink);width:16px;height:16px;border-radius:50%;animation:veritas-spin .9s linear infinite}
+@keyframes veritas-spin{to{transform:rotate(360deg)}}
+.veritas-report{margin-top:32px;border-top:1px solid var(--ctl-line);padding-top:26px;animation:veritas-rise .45s ease both}
+@keyframes veritas-rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.veritas-verdict{display:flex;justify-content:space-between;align-items:flex-end;gap:15px;flex-wrap:wrap}
+.veritas-verdict h3{font:400 clamp(24px,3vw,40px)/1.15 var(--ctl-serif);color:var(--ctl-text);margin:0}
+.veritas-count{font:500 15px/1.4 var(--ctl-sans);color:var(--ctl-ink)}
+.veritas-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ctl-line);border-bottom:1px solid var(--ctl-line);margin:26px 0 28px}
+.veritas-facts>div{min-width:0;padding:20px 16px;border-right:1px solid var(--ctl-line)}
+.veritas-facts>div:first-child{padding-left:0}
+.veritas-facts>div:last-child{border-right:0}
+.veritas-facts dd{font:400 clamp(17px,2.1vw,27px)/1.3 var(--ctl-serif);margin:0;color:var(--ctl-text);overflow-wrap:anywhere}
+.veritas-facts small{display:block;font:12px/1.5 ui-monospace,monospace;margin-top:8px;color:var(--ctl-soft)}
+.veritas-status{text-transform:capitalize}
+.veritas-report h4{font:600 11px/1.4 var(--ctl-sans);text-transform:uppercase;letter-spacing:.16em;color:var(--ctl-ink);margin:0 0 12px}
+.veritas-providers{list-style:none;padding:0;margin:0}
+.veritas-providers li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;border-top:1px solid var(--ctl-line);padding:14px 0;font:14px/1.4 var(--ctl-sans);color:var(--ctl-text)}
+.veritas-providers strong{font-weight:500;color:var(--ctl-ink);text-transform:capitalize}
+.veritas-providers small{grid-column:1/-1;color:var(--ctl-soft);overflow-wrap:anywhere}
+.veritas-details{border-top:1px solid var(--ctl-line);border-bottom:1px solid var(--ctl-line);padding:18px 0;margin-top:12px}
+.veritas-details summary{cursor:pointer;font:14px/1.5 var(--ctl-sans);color:var(--ctl-ink)}
+.veritas-digest{display:block;font-size:12px;overflow-wrap:anywhere;margin-top:16px}
+.veritas-details pre{max-height:360px;overflow:auto;border:1px solid var(--ctl-line);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;font:12px/1.6 ui-monospace,monospace;background:color-mix(in srgb,var(--ctl-ink) 3%,transparent)}
+.veritas-actions{display:flex;gap:20px;align-items:center;flex-wrap:wrap;margin-top:22px}
+@media(max-width:780px){.veritas-heading{grid-template-columns:1fr;gap:14px}.veritas-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.veritas-facts>div:nth-child(2){border-right:0}.veritas-facts>div:nth-child(3),.veritas-facts>div:nth-child(4){border-top:1px solid var(--ctl-line)}.veritas-facts>div:nth-child(3){padding-left:0}}
+@media(max-width:480px){.veritas-inputrow{grid-template-columns:1fr}.veritas-rail{font-size:9px;letter-spacing:.1em}.varent-mark{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.veritas-report,.veritas-spinner{animation:none}}
+/* Keep console spacing above the original component's late-injected resets. */
+.ctl-root .veritas-limit{margin-top:28px;padding-top:20px}
+.ctl-root .veritas-facts{margin:26px 0 28px}
+.ctl-root .veritas-progress,.ctl-root .veritas-error{padding:21px 0}
+.ctl-root .veritas-link{color:var(--ctl-ink);text-decoration:underline}
+.ctl-root .veritas-heading h2{margin-top:17px}

@@ -1,0 +1,38 @@
+{
+  "result": "EVIDENCE VERDICT\nInsufficient evidence\n0/2 receipts\nRECEIPT STATUS\nUndetermined\nREQUESTED NATIVE VALUE\nUndetermined\nBLOCK\n\u2014\nFINALITY\nNot evaluated\nPROVIDER OBSERVATIONS\nRobinhood RPC\nUnavailable\nFailed to fetch\nPublicNode RPC\nUnavailable\nFailed to fetch\nInspect raw evidence and report digest\nDownload JSON\nCopy report",
+  "rpcResponses": [
+    {
+      "url": "https://rpc.mainnet.chain.robinhood.com/",
+      "status": 200
+    },
+    {
+      "url": "https://robinhood-rpc.publicnode.com/",
+      "status": 200
+    },
+    {
+      "url": "https://rpc.mainnet.chain.robinhood.com/",
+      "status": 200
+    },
+    {
+      "url": "https://robinhood-rpc.publicnode.com/",
+      "status": 200
+    },
+    {
+      "url": "https://rpc.mainnet.chain.robinhood.com/",
+      "status": 200
+    },
+    {
+      "url": "https://robinhood-rpc.publicnode.com/",
+      "status": 200
+    },
+    {
+      "url": "https://rpc.mainnet.chain.robinhood.com/",
+      "status": 200
+    },
+    {
+      "url": "https://robinhood-rpc.publicnode.com/",
+      "status": 200
+    }
+  ],
+  "pageErrors": []
+}
