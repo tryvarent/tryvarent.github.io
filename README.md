@@ -16,7 +16,7 @@ npm run build
 npm run preview
 ```
 
-The output is `dist/`. Serve via HTTPS or localhost (the report digest requires Web Crypto). The site is static; it needs no wallet, API key or backend service. Node is used only to build and test it.
+The output is `dist/index.html`, a self-contained production page with the built JavaScript, CSS, and logo embedded. The root `index.html` is the same generated public entry; edit the original React/TypeScript source and `app.html` rather than editing it directly. Rebuild before publishing changes. Serve via HTTPS or localhost (the report digest requires Web Crypto). The site is static; it needs no wallet, API key or backend service. Node is used only to build and test it.
 
 ## Veritas console
 The browser's read-only TypeScript adapter implements the v0.9.1 native evidence contract for **Robinhood Chain**. It calls the official Robinhood RPC and PublicNode directly using HTTPS and their CORS support. It does not run Hermes or the Python MCP server in the browser. It validates chain ID, receipts, block membership and addresses, compares observations, and hashes a canonical JSON report. Exact transfer amounts remain decimal wei strings; the console does not use a model to generate factual fields.
