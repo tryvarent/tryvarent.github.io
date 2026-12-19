@@ -75,6 +75,7 @@ export type CobaltToileLandingProps = {
   logo?: React.ReactNode
   nav?: ToileLink[]
   cta?: ToileLink
+  navExtra?: React.ReactNode
   hero?: ToileHero
   clients?: string[]
   clientsLabel?: string
@@ -2907,6 +2908,7 @@ export default function CobaltToileLanding({
   logo,
   nav = DEFAULT_NAV,
   cta = { label: "Get started", href: "#contact" },
+  navExtra,
   hero,
   clients = DEFAULT_CLIENTS,
   clientsLabel = "Trusted by institutions since 1912",
@@ -3079,6 +3081,7 @@ export default function CobaltToileLanding({
                 <span>{cta.label}</span>
               </a>
             )}
+            {navExtra}
             <button type="button" className="ctl-burger" aria-expanded={menu} aria-controls={sid("menu")} aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu((m) => !m)}>
               <Icon name={menu ? "close" : "menu"} size={20} />
             </button>
