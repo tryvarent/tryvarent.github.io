@@ -1,7 +1,7 @@
 html{scroll-behavior:smooth}
 body{margin:0;background:#f7f4ec}
 *{box-sizing:border-box}
-.varent-mark{width:37px;height:37px;object-fit:contain;mix-blend-mode:multiply;flex:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.varent-mark{width:37px;height:37px;object-fit:contain;mix-blend-mode:normal;flex:none;transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
 .ctl-brand:hover .varent-mark{transform:rotate(-5deg) scale(1.06)}
 .veritas-sec{border-top:1px solid var(--ctl-line);border-bottom:1px solid var(--ctl-line);background:var(--ctl-paper)}
 .veritas-heading{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(24px,5vw,90px);align-items:end;margin-bottom:clamp(28px,4vw,56px)}
