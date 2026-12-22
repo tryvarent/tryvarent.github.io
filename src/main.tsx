@@ -7,7 +7,50 @@ import "./style.css"
 const repo="https://github.com/tryvarent/veritas"
 const docs=repo+"#install-as-a-native-hermes-plugin"
 const sampleDate="December 18, 2026"
+const CONTRACT_ADDRESS="0xA5b2E1d13BB7A1b6f135eE9f489B438bBd0DccCC"
 const logo=<img className="varent-mark" src={import.meta.env.BASE_URL+"varent-logo.webp"} alt="" width="44" height="44"/>
+
+function ContractAddress(){
+  const [open,setOpen]=React.useState(false)
+  const [feedback,setFeedback]=React.useState("")
+  const container=React.useRef<HTMLDivElement>(null)
+  const trigger=React.useRef<HTMLButtonElement>(null)
+  const panelId=React.useId()
+  React.useEffect(()=>{
+    if(!open)return
+    const closeOutside=(event:PointerEvent)=>{
+      if(!container.current?.contains(event.target as Node))setOpen(false)
+    }
+    const closeOnEscape=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){setOpen(false);trigger.current?.focus()}
+    }
+    document.addEventListener("pointerdown",closeOutside)
+    document.addEventListener("keydown",closeOnEscape)
+    return ()=>{
+      document.removeEventListener("pointerdown",closeOutside)
+      document.removeEventListener("keydown",closeOnEscape)
+    }
+  },[open])
+  const copy=async()=>{
+    try{
+      await navigator.clipboard.writeText(CONTRACT_ADDRESS)
+      setFeedback("Copied")
+    }catch{
+      setFeedback("Select the address to copy manually")
+    }
+  }
+  return <div className="varent-ca" ref={container}>
+    <button ref={trigger} type="button" className="varent-ca-trigger" aria-label="Contract address (Base)" aria-expanded={open} aria-controls={panelId} onClick={()=>{setOpen(!open);setFeedback("")}}>CA</button>
+    {open&&<div className="varent-ca-panel" id={panelId}>
+      <div className="varent-ca-label">Contract address (Base)</div>
+      <code>{CONTRACT_ADDRESS}</code>
+      <div className="varent-ca-actions">
+        <button type="button" onClick={copy}>{feedback==="Copied"?"Copied":"Copy"}</button>
+        <span role="status">{feedback}</span>
+      </div>
+    </div>}
+  </div>
+}
 
 function App(){
   return <CobaltToileLanding
@@ -19,6 +62,7 @@ function App(){
     theme="light"
     nav={[{label:"About",href:"#about"},{label:"Veritas",href:"#console"},{label:"Infrastructure",href:"#solutions"},{label:"Documentation",href:"#insights"}]}
     cta={{label:"Open console",href:"#console"}}
+    navExtra={<ContractAddress/>}
     hero={{title:"Evidence Before\nIntelligence.",subtitle:"On-chain evidence infrastructure for AI agents. Built for Hermes Agent, Robinhood-first.",action:{label:"Explore Veritas",href:"#console"},est:"VARENT",edition:"VERITAS · V0.9.1"}}
     clientsLabel="Supported by design"
     clients={["Robinhood Chain","Hermes Agent","Model Context Protocol","Ethereum","Base","HyperEVM"]}
