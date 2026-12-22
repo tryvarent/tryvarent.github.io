@@ -52,15 +52,3 @@ body{margin:0;background:#f7f4ec}
 .ctl-root .veritas-link{color:var(--ctl-ink);text-decoration:underline}
 .ctl-root .veritas-heading h2{margin-top:17px}
 
-/* Contract address: a small, keyboard-accessible control in the existing navigation. */
-.varent-ca{position:relative;flex:none;margin-left:-18px}
-.varent-ca-trigger{display:flex;align-items:center;justify-content:center;min-width:46px;height:42px;padding:0 12px;border:1px solid var(--ctl-line)!important;border-radius:2px!important;color:var(--ctl-ink)!important;font:600 12px/1 var(--ctl-sans)!important;letter-spacing:.12em;transition:background .2s,color .2s}
-.varent-ca-trigger:hover,.varent-ca-trigger[aria-expanded="true"]{background:var(--ctl-wash)!important}
-.varent-ca-panel{position:absolute;right:0;top:calc(100% + 10px);width:min(342px,calc(100vw - 32px));z-index:50;padding:16px;background:var(--ctl-paper);border:1px solid var(--ctl-line);box-shadow:0 12px 36px -22px var(--ctl-text);color:var(--ctl-text);animation:ctl-drop .23s ease both}
-.varent-ca-label{font:600 10.5px/1.3 var(--ctl-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--ctl-ink);margin-bottom:10px}
-.varent-ca-panel code{display:block;font:12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;user-select:all}
-.varent-ca-actions{display:flex;align-items:center;gap:10px;margin-top:14px}
-.varent-ca-actions button{background:var(--ctl-deep)!important;color:var(--ctl-ondeep)!important;padding:8px 13px!important;font:600 12px/1 var(--ctl-sans)!important;border-radius:2px!important}
-.varent-ca-actions span{font:11px/1.3 var(--ctl-sans);color:var(--ctl-ink)}
-@media(max-width:860px){.ctl-navin:has(.varent-ca){gap:12px}.varent-ca{margin-left:auto}.ctl-navin:has(.varent-ca) .ctl-burger{margin-left:0}.varent-ca-panel{position:fixed;left:auto;right:16px;top:70px}}
-@media(prefers-reduced-motion:reduce){.varent-ca-panel{animation:none}}
